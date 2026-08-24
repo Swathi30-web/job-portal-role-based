@@ -1,30 +1,18 @@
 {
   "users": [
     {
-      "id": "1",
-      "name": "Swathi Candidate",
-      "email": "candidate@gmail.com",
-      "password": "123456",
-      "role": "candidate",
-      "phone": "9876543210",
-      "location": "Chennai",
-      "skills": [
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "Tailwind CSS"
-      ],
-      "resume": ""
-    },
-    {
-      "id": "2",
-      "name": "HR Manager",
+      "id": 1,
+      "name": "HR Admin",
       "email": "hr@gmail.com",
       "password": "123456",
-      "role": "hr",
-      "phone": "9876543211",
-      "location": "Chennai",
-      "company": "Tech Solutions"
+      "role": "hr"
+    },
+    {
+      "id": 2,
+      "name": "Candidate",
+      "email": "candidate@gmail.com",
+      "password": "123456",
+      "role": "candidate"
     },
     {
       "name": "Swathi Swathi",
