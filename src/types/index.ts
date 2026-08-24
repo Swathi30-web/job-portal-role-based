@@ -1,5 +1,11 @@
 export type Role = "candidate" | "hr";
-export type ApplicationStatus = "Applied" | "Shortlisted" | "Interview" | "Selected" | "Rejected";
+
+export type ApplicationStatus =
+  | "Applied"
+  | "Shortlisted"
+  | "Interview"
+  | "Selected"
+  | "Rejected";
 
 export interface User {
   id: string;
@@ -12,6 +18,7 @@ export interface User {
   skills?: string[];
   experience?: string;
   resume?: string;
+  company?: string;
 }
 
 export interface Job {
@@ -36,12 +43,7 @@ export interface Application {
   candidateName: string;
   candidateEmail: string;
   appliedDate: string;
-  status:
-    | "Applied"
-    | "Shortlisted"
-    | "Interview"
-    | "Selected"
-    | "Rejected";
+  status: ApplicationStatus;
   resume?: string;
 }
 

@@ -1,61 +1,47 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "name": "HR Admin",
       "email": "hr@gmail.com",
       "password": "123456",
-      "role": "hr"
+      "role": "hr",
+      "company": "Tech Solutions",
+      "phone": "9876543211",
+      "location": "Chennai"
     },
     {
-      "id": 2,
-      "name": "Candidate",
+      "id": "2",
+      "name": "Swathi Candidate",
       "email": "candidate@gmail.com",
       "password": "123456",
-      "role": "candidate"
-    },
-    {
-      "name": "Swathi Swathi",
-      "email": "swathisudar623@gmail.com",
-      "password": "1234567",
       "role": "candidate",
-      "id": "leDfyNmkiBk"
+      "phone": "9876543210",
+      "location": "Chennai",
+      "skills": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "experience": "2 years",
+      "resume": ""
     },
     {
-      "name": "sudar",
-      "email": "sudar@gmail.com",
-      "password": "123456",
-      "role": "candidate",
-      "id": "quPGCnh0raQ"
-    },
-    {
-      "name": "Swathi S",
-      "email": "stacklyhr@gmail.com",
-      "password": "123456",
-      "role": "hr",
-      "company": "stackly",
-      "id": "-UKpFnGDtIM"
-    },
-    {
-      "name": "Swathi S",
-      "email": "swathi@mail.com",
-      "password": "12345678",
-      "role": "candidate",
-      "id": "j9y6nrJcnRs"
-    },
-    {
+      "id": "3",
       "name": "Ranjith",
       "email": "rs@gmail.com",
       "password": "123456",
       "role": "candidate",
-      "id": "IjtRKQenS24",
       "phone": "8270941090",
-      "location": "chennai",
-      "experience": "2",
-      "resume": "yes",
+      "location": "Chennai",
       "skills": [
-        "full stack"
-      ]
+        "Java",
+        "React",
+        "Full Stack"
+      ],
+      "experience": "2 years",
+      "resume": ""
     }
   ],
   "jobs": [
@@ -75,8 +61,8 @@
         "Tailwind CSS"
       ],
       "status": "open",
-      "postedDate": "2026-08-01",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "2",
@@ -94,8 +80,8 @@
         "Git"
       ],
       "status": "open",
-      "postedDate": "2026-08-05",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "3",
@@ -113,8 +99,8 @@
         "MySQL"
       ],
       "status": "open",
-      "postedDate": "2026-08-07",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "4",
@@ -132,8 +118,8 @@
         "React"
       ],
       "status": "open",
-      "postedDate": "2026-08-10",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "5",
@@ -150,8 +136,8 @@
         "MongoDB"
       ],
       "status": "open",
-      "postedDate": "2026-08-12",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "6",
@@ -169,8 +155,8 @@
         "TypeScript"
       ],
       "status": "open",
-      "postedDate": "2026-08-14",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "7",
@@ -188,8 +174,8 @@
         "SQL"
       ],
       "status": "open",
-      "postedDate": "2026-08-15",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
       "id": "8",
@@ -207,173 +193,73 @@
         "React"
       ],
       "status": "open",
-      "postedDate": "2026-08-16",
-      "hrId": "2"
+      "postedDate": "2026-08-24",
+      "hrId": "1"
     },
     {
-      "title": "web devloper",
-      "company": "stackly",
-      "location": "chennai",
+      "id": "9",
+      "title": "Web Developer",
+      "company": "Stackly",
+      "location": "Chennai",
       "salary": 15000,
       "jobType": "Full Time",
-      "experience": "fresher",
-      "description": "nothing",
+      "experience": "Fresher",
+      "description": "Develop responsive web applications using modern frontend technologies.",
       "skills": [
-        "html",
-        "css",
-        "js",
-        "reactjs"
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
       ],
       "status": "open",
-      "hrId": "2",
       "postedDate": "2026-08-24",
-      "id": "WTjsAmqIA90"
+      "hrId": "1"
+    }
+  ],
+  "savedJobs": [
+    {
+      "candidateId": "2",
+      "jobId": "3",
+      "savedDate": "2026-08-24",
+      "id": "5EZamrJYq_0"
+    },
+    {
+      "candidateId": "2",
+      "jobId": "2",
+      "savedDate": "2026-08-24",
+      "id": "90D7tNK7gHI"
     }
   ],
   "applications": [
     {
       "id": "1",
       "jobId": "1",
-      "candidateId": "1",
+      "candidateId": "2",
       "candidateName": "Swathi Candidate",
       "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-18",
-      "status": "Shortlisted",
+      "appliedDate": "2026-08-24",
+      "status": "Selected",
       "resume": ""
     },
     {
       "jobId": "2",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-21",
-      "status": "Applied",
-      "resume": "",
-      "id": "1MKzbe3G5AA"
-    },
-    {
-      "jobId": "2",
-      "candidateId": "1",
+      "candidateId": "2",
       "candidateName": "Swathi Candidate",
       "candidateEmail": "candidate@gmail.com",
       "appliedDate": "2026-08-24",
       "status": "Applied",
       "resume": "",
-      "id": "YO0Dlgwi7Rw"
+      "id": "7Tcx_2GKn5I"
     },
     {
-      "jobId": "2",
-      "candidateId": "1",
+      "jobId": "3",
+      "candidateId": "2",
       "candidateName": "Swathi Candidate",
       "candidateEmail": "candidate@gmail.com",
       "appliedDate": "2026-08-24",
-      "status": "Applied",
+      "status": "Shortlisted",
       "resume": "",
-      "id": "MvGx67qR6v8"
-    },
-    {
-      "jobId": "2",
-      "candidateId": "quPGCnh0raQ",
-      "candidateName": "sudar",
-      "candidateEmail": "sudar@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "drYgVtxuFkM"
-    },
-    {
-      "jobId": "1",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "pGXbYsGfKZI"
-    },
-    {
-      "jobId": "1",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "NOF6it9m3WM"
-    },
-    {
-      "jobId": "1",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "AgBFTlf6Nbo"
-    },
-    {
-      "jobId": "1",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "L7_gSV5zz8U"
-    },
-    {
-      "jobId": "1",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "0f9KEpl6TqQ"
-    },
-    {
-      "jobId": "4",
-      "candidateId": "j9y6nrJcnRs",
-      "candidateName": "Swathi S",
-      "candidateEmail": "swathi@mail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "qCdw0VsWHtU"
-    },
-    {
-      "jobId": "5",
-      "candidateId": "1",
-      "candidateName": "Swathi Candidate",
-      "candidateEmail": "candidate@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "9fCFX1XcO4Y"
-    },
-    {
-      "jobId": "WTjsAmqIA90",
-      "candidateId": "IjtRKQenS24",
-      "candidateName": "Ranjith",
-      "candidateEmail": "rs@gmail.com",
-      "appliedDate": "2026-08-24",
-      "status": "Applied",
-      "resume": "",
-      "id": "hY7y5vtB7BY"
-    }
-  ],
-  "savedJobs": [
-    {
-      "candidateId": "quPGCnh0raQ",
-      "jobId": "2",
-      "savedDate": "2026-08-24",
-      "id": "Hc8rrXrocuU"
-    },
-    {
-      "candidateId": "1",
-      "jobId": "1",
-      "savedDate": "2026-08-24",
-      "id": "_6i1pu2P8oQ"
+      "id": "hGCGG4xIUzQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
