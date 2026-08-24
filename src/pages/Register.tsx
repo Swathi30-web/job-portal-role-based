@@ -6,10 +6,7 @@ function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [role, setRole] = useState<"candidate" | "hr">(
-    "candidate"
-  );
-
+  const [role, setRole] = useState<"candidate" | "hr">("candidate");
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
@@ -18,11 +15,8 @@ function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setError("");
 
     if (!fullName.trim()) {
@@ -36,16 +30,11 @@ function Register() {
     }
 
     if (password.trim().length < 6) {
-      setError(
-        "Password must be at least 6 characters."
-      );
+      setError("Password must be at least 6 characters.");
       return;
     }
 
-    if (
-      role === "hr" &&
-      !company.trim()
-    ) {
+    if (role === "hr" && !company.trim()) {
       setError("Please enter your company name.");
       return;
     }
@@ -58,32 +47,23 @@ function Register() {
         email.trim(),
         password.trim(),
         role,
-        role === "hr"
-          ? company.trim()
-          : undefined
+        role === "hr" ? company.trim() : undefined
       );
 
       if (!success) {
-        setError(
-          "Failed to create an account. Email might already be in use."
-        );
+        setError("Email already in use. Please log in or use another email.");
         return;
       }
 
+      // Registration success -> Navigate to dashboard
       if (role === "candidate") {
         navigate("/candidate");
       } else {
         navigate("/hr");
       }
-    } catch (error) {
-      console.error(
-        "Registration error:",
-        error
-      );
-
-      setError(
-        "Unable to connect to the server. Please try again."
-      );
+    } catch (err: any) {
+      console.error("Registration error:", err);
+      setError(err?.message || "Unable to connect to the server. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -92,7 +72,7 @@ function Register() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg">
-
+        
         <h1 className="mb-1 text-3xl font-bold text-gray-900">
           Create your account
         </h1>
@@ -101,19 +81,18 @@ function Register() {
           Pick the account type that fits you.
         </p>
 
-        {/* ROLE */}
+        {/* ROLE SELECTOR */}
         <div className="mb-6 flex rounded-full border border-gray-200 bg-gray-50 p-1">
-
           <button
             type="button"
             onClick={() => {
               setRole("candidate");
               setError("");
             }}
-            className={`w-1/2 rounded-full py-2 text-sm font-semibold ${
+            className={`w-1/2 rounded-full py-2 text-sm font-semibold transition-colors ${
               role === "candidate"
                 ? "bg-[#111c38] text-white"
-                : "text-gray-600"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             Candidate
@@ -125,61 +104,52 @@ function Register() {
               setRole("hr");
               setError("");
             }}
-            className={`w-1/2 rounded-full py-2 text-sm font-semibold ${
+            className={`w-1/2 rounded-full py-2 text-sm font-semibold transition-colors ${
               role === "hr"
                 ? "bg-[#111c38] text-white"
-                : "text-gray-600"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             HR
           </button>
-
         </div>
 
-        {/* ERROR */}
+        {/* ERROR MESSAGE */}
         {error && (
           <div className="mb-4 rounded-lg bg-red-100 p-3 text-sm text-red-600">
             {error}
           </div>
         )}
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
-
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          
           {/* NAME */}
           <div>
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
               Full name
             </label>
-
             <input
               type="text"
               placeholder="Enter your full name"
               value={fullName}
-              onChange={(e) =>
-                setFullName(e.target.value)
-              }
+              onChange={(e) => setFullName(e.target.value)}
               className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-[#111c38]"
               required
             />
           </div>
 
-          {/* COMPANY */}
+          {/* COMPANY (HR ONLY) */}
           {role === "hr" && (
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Company
               </label>
-
               <input
                 type="text"
                 placeholder="Enter company name"
                 value={company}
-                onChange={(e) =>
-                  setCompany(e.target.value)
-                }
+                onChange={(e) => setCompany(e.target.value)}
                 className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-[#111c38]"
                 required
               />
@@ -191,14 +161,11 @@ function Register() {
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
               Email
             </label>
-
             <input
               type="email"
               placeholder="you@example.com"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-[#111c38]"
               required
             />
@@ -209,37 +176,31 @@ function Register() {
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
               Password
             </label>
-
             <input
               type="password"
-              placeholder="Enter password"
+              placeholder="Enter password (min 6 characters)"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-[#111c38]"
               minLength={6}
               required
             />
           </div>
 
-          {/* REGISTER */}
+          {/* SUBMIT BUTTON */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#111c38] py-3 font-semibold text-white hover:bg-[#1b2a4e] disabled:bg-gray-400"
+            className="w-full rounded-lg bg-[#111c38] py-3 font-semibold text-white transition-colors hover:bg-[#1b2a4e] disabled:bg-gray-400"
           >
-            {loading
-              ? "Creating account..."
-              : "Create account"}
+            {loading ? "Creating account..." : "Create account"}
           </button>
 
         </form>
 
-        {/* LOGIN */}
+        {/* LOGIN REDIRECT LINK */}
         <div className="mt-6 text-center text-sm text-gray-600">
           Already have an account?{" "}
-
           <Link
             to="/login"
             className="font-semibold text-teal-700 hover:underline"
