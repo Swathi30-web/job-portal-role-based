@@ -34,9 +34,9 @@ interface AuthContextType {
   loading: boolean;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<
+  AuthContextType | undefined
+>(undefined);
 
 interface Props {
   children: ReactNode;
@@ -46,12 +46,14 @@ export function AuthProvider({ children }: Props) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // ----------------------------------
-  // RESTORE USER AFTER PAGE REFRESH
-  // ----------------------------------
+  // ==========================================
+  // RESTORE USER
+  // ==========================================
+
   useEffect(() => {
     const restoreUser = async () => {
-      const storedUser = localStorage.getItem("jobPortalUser");
+      const storedUser =
+        localStorage.getItem("jobPortalUser");
 
       if (!storedUser) {
         setLoading(false);
@@ -59,17 +61,19 @@ export function AuthProvider({ children }: Props) {
       }
 
       try {
-        const parsedUser: User = JSON.parse(storedUser);
+        const parsedUser: User =
+          JSON.parse(storedUser);
 
-        // Make sure stored user has an ID
         if (!parsedUser?.id) {
-          localStorage.removeItem("jobPortalUser");
+          localStorage.removeItem(
+            "jobPortalUser"
+          );
+
           setUser(null);
           setLoading(false);
           return;
         }
 
-        // Get latest user data from JSON Server
         try {
           const response = await api.get<User>(
             `/users/${parsedUser.id}`
@@ -81,15 +85,24 @@ export function AuthProvider({ children }: Props) {
             "jobPortalUser",
             JSON.stringify(response.data)
           );
-        } catch {
-          // If API is temporarily unavailable,
-          // use locally stored user
+        } catch (error) {
+          console.warn(
+            "Could not refresh user from API. Using saved user.",
+            error
+          );
+
           setUser(parsedUser);
         }
       } catch (error) {
-        console.error("Invalid stored user:", error);
+        console.error(
+          "Invalid stored user:",
+          error
+        );
 
-        localStorage.removeItem("jobPortalUser");
+        localStorage.removeItem(
+          "jobPortalUser"
+        );
+
         setUser(null);
       } finally {
         setLoading(false);
@@ -99,51 +112,75 @@ export function AuthProvider({ children }: Props) {
     restoreUser();
   }, []);
 
-  // ----------------------------------
+  // ==========================================
   // LOGIN
-  // ----------------------------------
+  // ==========================================
+
   const login = async (
     email: string,
     password: string,
     role: Role
   ): Promise<boolean> => {
     try {
-      const cleanEmail = email.trim().toLowerCase();
-      const cleanPassword = password.trim();
+      const cleanEmail = email
+        .trim()
+        .toLowerCase();
 
-      const response = await api.get<User[]>("/users");
+      const cleanPassword =
+        password.trim();
 
-      const loggedUser = response.data.find(
-        (item) =>
-          item.email?.trim().toLowerCase() === cleanEmail &&
-          item.password === cleanPassword &&
-          item.role === role
-      );
-
-      if (!loggedUser) {
+      if (!cleanEmail || !cleanPassword) {
         return false;
       }
 
-      // Save user in React state
+      const response = await api.get<User[]>(
+        "/users"
+      );
+
+      const loggedUser =
+        response.data.find(
+          (item) =>
+            item.email
+              ?.trim()
+              .toLowerCase() === cleanEmail &&
+            item.password === cleanPassword &&
+            item.role === role
+        );
+
+      if (!loggedUser) {
+        console.log(
+          "Invalid login:",
+          cleanEmail,
+          role
+        );
+
+        return false;
+      }
+
       setUser(loggedUser);
 
-      // Save user in localStorage
       localStorage.setItem(
         "jobPortalUser",
         JSON.stringify(loggedUser)
       );
 
       return true;
-    } catch (error) {
-      console.error("Login API error:", error);
+    } catch (error: any) {
+      console.error(
+        "LOGIN ERROR:",
+        error?.response?.data ||
+          error?.message ||
+          error
+      );
 
       return false;
     }
   };
 
-  // ----------------------------------
+  // ==========================================
   // REGISTER
-  // ----------------------------------
+  // ==========================================
+
   const register = async (
     name: string,
     email: string,
@@ -153,27 +190,61 @@ export function AuthProvider({ children }: Props) {
   ): Promise<boolean> => {
     try {
       const cleanName = name.trim();
-      const cleanEmail = email.trim().toLowerCase();
-      const cleanPassword = password.trim();
 
-      if (!cleanName || !cleanEmail || !cleanPassword) {
+      const cleanEmail = email
+        .trim()
+        .toLowerCase();
+
+      const cleanPassword =
+        password.trim();
+
+      // Validate fields
+      if (
+        !cleanName ||
+        !cleanEmail ||
+        !cleanPassword
+      ) {
+        console.log(
+          "Registration fields are empty"
+        );
+
         return false;
       }
 
-      // Get existing users
-      const response = await api.get<User[]>("/users");
+      // --------------------------------------
+      // GET USERS
+      // --------------------------------------
 
-      // Check duplicate email
-      const alreadyExists = response.data.some(
-        (item) =>
-          item.email?.trim().toLowerCase() === cleanEmail
+      const response = await api.get<User[]>(
+        "/users"
       );
 
-      if (alreadyExists) {
+      // --------------------------------------
+      // CHECK DUPLICATE EMAIL
+      // --------------------------------------
+
+      const emailExists =
+        response.data.some(
+          (item) =>
+            item.email
+              ?.trim()
+              .toLowerCase() === cleanEmail
+        );
+
+      if (emailExists) {
+        console.log(
+          "Email already exists:",
+          cleanEmail
+        );
+
         return false;
       }
 
-      const newUser: Record<string, unknown> = {
+      // --------------------------------------
+      // CREATE USER OBJECT
+      // --------------------------------------
+
+      const newUser: any = {
         name: cleanName,
         email: cleanEmail,
         password: cleanPassword,
@@ -181,20 +252,52 @@ export function AuthProvider({ children }: Props) {
       };
 
       // HR company
-      if (role === "hr" && company?.trim()) {
-        newUser.company = company.trim();
+      if (role === "hr") {
+        newUser.company =
+          company?.trim() || "";
       }
 
-      const created = await api.post<User>(
-        "/users",
+      // Candidate default fields
+      if (role === "candidate") {
+        newUser.phone = "";
+        newUser.location = "";
+        newUser.skills = [];
+        newUser.experience = "";
+        newUser.resume = "";
+      }
+
+      console.log(
+        "Registering user:",
         newUser
       );
 
+      // --------------------------------------
+      // POST USER
+      // --------------------------------------
+
+      const created =
+        await api.post<User>(
+          "/users",
+          newUser
+        );
+
+      console.log(
+        "Created user:",
+        created.data
+      );
+
       if (!created.data?.id) {
+        console.error(
+          "User created but ID missing"
+        );
+
         return false;
       }
 
-      // Automatically login after registration
+      // --------------------------------------
+      // AUTO LOGIN
+      // --------------------------------------
+
       setUser(created.data);
 
       localStorage.setItem(
@@ -203,49 +306,67 @@ export function AuthProvider({ children }: Props) {
       );
 
       return true;
-    } catch (error) {
-      console.error("Registration API error:", error);
+    } catch (error: any) {
+      console.error(
+        "REGISTER ERROR:",
+        error?.response?.data ||
+          error?.response?.status ||
+          error?.message ||
+          error
+      );
 
       return false;
     }
   };
 
-  // ----------------------------------
+  // ==========================================
   // REFRESH USER
-  // ----------------------------------
-  const refreshUser = async (): Promise<void> => {
-    if (!user?.id) {
-      return;
-    }
+  // ==========================================
 
-    try {
-      const response = await api.get<User>(
-        `/users/${user.id}`
-      );
+  const refreshUser =
+    async (): Promise<void> => {
+      if (!user?.id) {
+        return;
+      }
 
-      setUser(response.data);
+      try {
+        const response =
+          await api.get<User>(
+            `/users/${user.id}`
+          );
 
-      localStorage.setItem(
-        "jobPortalUser",
-        JSON.stringify(response.data)
-      );
-    } catch (error) {
-      console.error("Failed to refresh user:", error);
-    }
-  };
+        setUser(response.data);
 
-  // ----------------------------------
+        localStorage.setItem(
+          "jobPortalUser",
+          JSON.stringify(response.data)
+        );
+      } catch (error: any) {
+        console.error(
+          "REFRESH USER ERROR:",
+          error?.response?.data ||
+            error?.message ||
+            error
+        );
+      }
+    };
+
+  // ==========================================
   // LOGOUT
-  // ----------------------------------
+  // ==========================================
+
   const logout = () => {
     setUser(null);
 
-    localStorage.removeItem("jobPortalUser");
+    localStorage.removeItem(
+      "jobPortalUser"
+    );
   };
 
-  // ----------------------------------
+  // ==========================================
   // PROVIDER
-  // ----------------------------------
+  // ==========================================
+
   return (
     <AuthContext.Provider
       value={{
@@ -262,11 +383,13 @@ export function AuthProvider({ children }: Props) {
   );
 }
 
-// ----------------------------------
-// USE AUTH HOOK
-// ----------------------------------
+// ==========================================
+// USE AUTH
+// ==========================================
+
 export function useAuth(): AuthContextType {
-  const context = useContext(AuthContext);
+  const context =
+    useContext(AuthContext);
 
   if (!context) {
     throw new Error(
