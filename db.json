@@ -218,16 +218,16 @@
   ],
   "savedJobs": [
     {
+      "id": "5EZamrJYq_0",
       "candidateId": "2",
       "jobId": "3",
-      "savedDate": "2026-08-24",
-      "id": "5EZamrJYq_0"
+      "savedDate": "2026-08-24"
     },
     {
+      "id": "90D7tNK7gHI",
       "candidateId": "2",
       "jobId": "2",
-      "savedDate": "2026-08-24",
-      "id": "90D7tNK7gHI"
+      "savedDate": "2026-08-24"
     }
   ],
   "applications": [
@@ -242,25 +242,24 @@
       "resume": ""
     },
     {
+      "id": "7Tcx_2GKn5I",
       "jobId": "2",
       "candidateId": "2",
       "candidateName": "Swathi Candidate",
       "candidateEmail": "candidate@gmail.com",
       "appliedDate": "2026-08-24",
       "status": "Applied",
-      "resume": "",
-      "id": "7Tcx_2GKn5I"
+      "resume": ""
     },
     {
+      "id": "hGCGG4xIUzQ",
       "jobId": "3",
       "candidateId": "2",
       "candidateName": "Swathi Candidate",
       "candidateEmail": "candidate@gmail.com",
       "appliedDate": "2026-08-24",
       "status": "Shortlisted",
-      "resume": "",
-      "id": "hGCGG4xIUzQ"
+      "resume": ""
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
